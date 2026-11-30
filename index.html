@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小鹏汇天「陆地航母」分体式飞行汽车 · 全方位调研与分析</title>
+<meta name="description" content="针对小鹏汇天陆地航母分体式飞行汽车的全方位调研与分析：技术可行性、应用场景、市场可行性、产业链与竞争格局。">
+<style>
+  :root{
+    --ink:#0b1220; --ink-2:#1e293b; --muted:#64748b; --line:#e2e8f0;
+    --bg:#f6f9fc; --surface:#ffffff;
+    --brand:#2563eb; --brand-2:#0ea5e9; --brand-3:#06b6d4;
+    --green:#10b981; --amber:#f59e0b; --red:#ef4444; --violet:#8b5cf6;
+    --shadow:0 10px 30px rgba(15,23,42,.08);
+    --shadow-lg:0 24px 60px rgba(15,23,42,.14);
+    --radius:18px; --radius-sm:12px;
+    --maxw:1180px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; color:var(--ink); background:var(--bg);
+    font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    line-height:1.75; -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--brand); text-decoration:none}
+  img{max-width:100%}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px}
+
+  /* ---------- top progress ---------- */
+  #progress{position:fixed; top:0; left:0; height:3px; width:0; z-index:99;
+    background:linear-gradient(90deg,var(--brand),var(--brand-2),var(--brand-3));}
+
+  /* ---------- nav ---------- */
+  header.nav{position:sticky; top:0; z-index:50; backdrop-filter:blur(14px);
+    background:rgba(255,255,255,.82); border-bottom:1px solid var(--line);}
+  .nav-inner{display:flex; align-items:center; gap:18px; height:62px}
+  .brandmark{display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.2px}
+  .brandmark .dot{width:26px;height:26px;border-radius:8px;
+    background:conic-gradient(from 210deg,var(--brand),var(--brand-2),var(--brand-3),var(--brand));}
+  .brandmark small{display:block; font-weight:500; color:var(--muted); font-size:11px; line-height:1}
+  .navlinks{display:flex; gap:4px; margin-left:auto; overflow:auto; scrollbar-width:none}
+  .navlinks::-webkit-scrollbar{display:none}
+  .navlinks a{color:var(--ink-2); font-size:14px; padding:8px 12px; border-radius:999px; white-space:nowrap}
+  .navlinks a:hover{background:#eef2ff; color:var(--brand)}
+  .navlinks a.active{background:var(--brand); color:#fff}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative; overflow:hidden; color:#eaf2ff;
+    background:radial-gradient(1200px 600px at 12% -10%, #1d4ed8 0%, #0b1e46 42%, #060d1c 100%);}
+  .hero::before{content:""; position:absolute; inset:0;
+    background:
+      radial-gradient(700px 360px at 88% 6%, rgba(14,165,233,.42), transparent 60%),
+      radial-gradient(600px 320px at 70% 90%, rgba(6,182,212,.28), transparent 60%);
+    pointer-events:none;}
+  .hero::after{content:""; position:absolute; inset:0; opacity:.15; pointer-events:none;
+    background-image:linear-gradient(rgba(255,255,255,.35) 1px, transparent 1px),
+                     linear-gradient(90deg, rgba(255,255,255,.35) 1px, transparent 1px);
+    background-size:56px 56px; mask-image:radial-gradient(circle at 50% 30%, #000 0%, transparent 72%);}
+  .hero .wrap{position:relative; padding:72px 24px 84px}
+  .eyebrow{display:inline-flex; align-items:center; gap:8px; font-size:12.5px; letter-spacing:.14em;
+    text-transform:uppercase; color:#9fc4ff; border:1px solid rgba(159,196,255,.35);
+    padding:6px 12px; border-radius:999px; background:rgba(255,255,255,.05)}
+  .hero h1{font-size:clamp(28px,4.4vw,52px); line-height:1.16; margin:20px 0 8px; font-weight:900; letter-spacing:-.5px}
+  .hero h1 em{font-style:normal; background:linear-gradient(90deg,#7dd3fc,#38bdf8,#22d3ee);
+    -webkit-background-clip:text; background-clip:text; color:transparent}
+  .hero p.lead{max-width:760px; color:#c3d6f5; font-size:17px; margin:14px 0 0}
+  .kpis{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:40px}
+  .kpi{background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.14);
+    border-radius:16px; padding:16px 18px}
+  .kpi b{display:block; font-size:clamp(22px,2.6vw,30px); font-weight:900; color:#fff; letter-spacing:-.5px}
+  .kpi span{font-size:12.5px; color:#a9c2ea}
+  .hero .meta{margin-top:26px; display:flex; flex-wrap:wrap; gap:18px; color:#93a9cc; font-size:13px}
+  .hero .meta b{color:#dbeafe; font-weight:600}
+
+  /* ---------- sections ---------- */
+  section{padding:66px 0; scroll-margin-top:78px}
+  section.alt{background:linear-gradient(180deg,#fff, #f1f5fb)}
+  .sec-head{margin-bottom:30px; max-width:860px}
+  .kicker{display:inline-block; font-size:12.5px; font-weight:800; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--brand); background:#e8f0ff;
+    padding:5px 12px; border-radius:999px; margin-bottom:12px}
+  h2{font-size:clamp(23px,3vw,34px); line-height:1.25; margin:0 0 12px; letter-spacing:-.4px; font-weight:900}
+  .sec-head p{margin:0; color:var(--muted); font-size:16px}
+
+  .grid{display:grid; gap:18px}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  .card{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    padding:24px; box-shadow:var(--shadow); transition:transform .25s ease, box-shadow .25s ease, border-color .25s}
+  .card:hover{transform:translateY(-3px); box-shadow:var(--shadow-lg); border-color:#c7d7f5}
+  .card h3{margin:0 0 8px; font-size:18px; letter-spacing:-.2px}
+  .card p{margin:0; color:var(--muted); font-size:14.5px}
+  .ic{width:44px; height:44px; border-radius:12px; display:grid; place-items:center;
+    font-size:20px; margin-bottom:14px; color:#fff; font-weight:800;
+    background:linear-gradient(135deg,var(--brand),var(--brand-2))}
+  .card.soft{background:#f8fbff; box-shadow:none}
+  .card.soft:hover{box-shadow:var(--shadow)}
+
+  .tag{display:inline-block; font-size:12px; padding:3px 9px; border-radius:999px;
+    background:#eef4ff; color:#1d4ed8; font-weight:600; margin:2px 4px 2px 0}
+  .tag.g{background:#e9fbf2; color:#047857}
+  .tag.a{background:#fff6e6; color:#b45309}
+  .tag.r{background:#fdecec; color:#b91c1c}
+  .tag.v{background:#f2ecff; color:#6d28d9}
+
+  /* table */
+  .table-wrap{overflow-x:auto; border-radius:var(--radius); border:1px solid var(--line);
+    background:#fff; box-shadow:var(--shadow)}
+  table{width:100%; border-collapse:collapse; font-size:14px; min-width:640px}
+  thead th{background:#f1f5fb; text-align:left; padding:13px 16px; font-weight:800;
+    color:var(--ink-2); border-bottom:2px solid var(--line); white-space:nowrap}
+  tbody td{padding:12px 16px; border-bottom:1px solid #eef2f7; vertical-align:top}
+  tbody tr:nth-child(even){background:#fbfdff}
+  tbody tr:hover{background:#f5f9ff}
+  tbody tr:last-child td{border-bottom:none}
+  .num{font-variant-numeric:tabular-nums; font-weight:700}
+
+  /* bars */
+  .barchart{display:flex; flex-direction:column; gap:14px}
+  .bar-row{display:grid; grid-template-columns:150px 1fr 84px; align-items:center; gap:12px; font-size:13.5px}
+  .bar-track{height:14px; background:#eef2f8; border-radius:999px; overflow:hidden}
+  .bar-fill{height:100%; border-radius:999px;
+    background:linear-gradient(90deg,var(--brand),var(--brand-2)); width:0; }
+  .bar-val{text-align:right; font-weight:800; color:var(--ink-2); font-variant-numeric:tabular-nums}
+
+  /* donut */
+  .donut-wrap{display:flex; gap:28px; align-items:center; flex-wrap:wrap}
+  .donut{width:150px; height:150px; border-radius:50%; display:grid; place-items:center;
+    background:conic-gradient(var(--brand) calc(var(--p)*1%), #e6edf7 0); position:relative}
+  .donut::before{content:""; position:absolute; inset:16px; background:#fff; border-radius:50%}
+  .donut b{position:relative; font-size:26px; font-weight:900; color:var(--ink)}
+
+  /* timeline */
+  .timeline{position:relative; margin-top:8px; padding-left:8px}
+  .timeline::before{content:""; position:absolute; left:15px; top:6px; bottom:6px; width:3px;
+    background:linear-gradient(180deg,var(--brand),var(--brand-3)); border-radius:3px}
+  .tl-item{position:relative; padding:0 0 22px 44px}
+  .tl-item::before{content:""; position:absolute; left:8px; top:6px; width:17px; height:17px;
+    border-radius:50%; background:#fff; border:4px solid var(--brand); box-shadow:0 0 0 4px #e8f0ff}
+  .tl-item h4{margin:0 0 4px; font-size:16px}
+  .tl-item span{font-size:12.5px; color:var(--brand); font-weight:800; letter-spacing:.05em}
+  .tl-item p{margin:4px 0 0; color:var(--muted); font-size:14px}
+
+  /* steps / phases */
+  .phase{display:grid; grid-template-columns:repeat(4,1fr); gap:14px}
+  .phase .step{background:#fff; border:1px solid var(--line); border-radius:14px; padding:18px; position:relative; overflow:hidden}
+  .phase .step::before{content:""; position:absolute; left:0; top:0; height:100%; width:4px;
+    background:linear-gradient(180deg,var(--brand),var(--brand-3))}
+  .phase .step b{display:block; font-size:13px; color:var(--brand); letter-spacing:.08em}
+  .phase .step h4{margin:6px 0 6px; font-size:15.5px}
+  .phase .step p{margin:0; color:var(--muted); font-size:13px}
+
+  /* swot */
+  .swot{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+  .swot .q{border-radius:14px; padding:20px; border:1px solid var(--line); background:#fff}
+  .swot .q h4{margin:0 0 10px; font-size:15px; display:flex; align-items:center; gap:8px}
+  .swot .q ul{margin:0; padding-left:18px; color:var(--muted); font-size:14px}
+  .swot .q li{margin:4px 0}
+  .swot .S{border-top:4px solid var(--green)}
+  .swot .W{border-top:4px solid var(--red)}
+  .swot .O{border-top:4px solid var(--brand)}
+  .swot .T{border-top:4px solid var(--amber)}
+
+  /* callout */
+  .callout{display:flex; gap:16px; padding:20px 22px; border-radius:var(--radius);
+    background:linear-gradient(135deg,#eef5ff,#f6fbff); border:1px solid #d6e6ff}
+  .callout .bar{width:5px; border-radius:3px; background:linear-gradient(180deg,var(--brand),var(--brand-3)); flex:none}
+  .callout p{margin:0; color:var(--ink-2); font-size:14.5px}
+  .callout b{color:var(--brand)}
+
+  .two-col{display:grid; grid-template-columns:1.05fr .95fr; gap:28px; align-items:start}
+  .list-check{list-style:none; margin:0; padding:0}
+  .list-check li{position:relative; padding:7px 0 7px 30px; color:var(--ink-2); font-size:14.5px}
+  .list-check li::before{content:"✓"; position:absolute; left:0; top:5px; width:20px; height:20px;
+    border-radius:50%; background:#e9fbf2; color:#059669; font-weight:900; font-size:12px; display:grid; place-items:center}
+  .list-check.warn li::before{content:"!"; background:#fff4e5; color:#b45309}
+
+  footer{background:#0b1220; color:#9fb0cc; padding:46px 0; font-size:13.5px}
+  footer a{color:#93b4ff}
+  footer .cols{display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:28px}
+  footer h5{color:#fff; margin:0 0 10px; font-size:14px}
+  footer ul{list-style:none; padding:0; margin:0}
+  footer li{margin:6px 0}
+  footer .fine{margin-top:28px; padding-top:18px; border-top:1px solid #1e2a45; color:#6f82a3; font-size:12.5px}
+
+  .reveal{opacity:1; transform:none}
+  .reveal.in{opacity:1; transform:none}
+
+  @media (max-width:980px){
+    .g4{grid-template-columns:repeat(2,1fr)}
+    .g3{grid-template-columns:1fr}
+    .two-col{grid-template-columns:1fr}
+    .kpis{grid-template-columns:repeat(2,1fr)}
+    .phase{grid-template-columns:repeat(2,1fr)}
+    .swot{grid-template-columns:1fr}
+    footer .cols{grid-template-columns:1fr}
+  }
+  @media (max-width:560px){
+    .g4,.g2,.kpis,.phase{grid-template-columns:1fr}
+    .bar-row{grid-template-columns:110px 1fr 70px}
+    .hero .wrap{padding:52px 20px 60px}
+  }
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <div class="brandmark">
+      <span class="dot"></span>
+      <span>陆地航母 · 调研分析<small>Flying Vehicle Technology · 课程作业 1</small></span>
+    </div>
+    <nav class="navlinks" id="navlinks">
+      <a href="#overview">概览</a>
+      <a href="#product">产品</a>
+      <a href="#tech">技术</a>
+      <a href="#scenario">场景</a>
+      <a href="#market">市场</a>
+      <a href="#chain">产业链</a>
+      <a href="#conclusion">结论</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero" style="padding:0">
+  <div class="wrap">
+    <span class="eyebrow">全方位深度调研与分析 · Case Study</span>
+    <h1>小鹏汇天「陆地航母」<br><em>分体式飞行汽车</em>的可行性解构</h1>
+    <p class="lead">
+      以「全球首款量产分体式飞行汽车」为样本，沿技术可行性、应用场景与市场可行性三条主线，
+      拆解一款低空出行产品从概念验证走向规模交付的真实条件与关键约束。
+    </p>
+    <div class="kpis">
+      <div class="kpi"><b data-count="7000" data-suffix="+">7000+</b><span>累计定金订单（台）</span></div>
+      <div class="kpi"><b data-count="10000" data-suffix=" 台/年">10000 台/年</b><span>广州工厂规划产能</span></div>
+      <div class="kpi"><b data-count="200" data-prefix="&lt; " data-suffix=" 万元">&lt; 200 万元</b><span>整车定价区间上限</span></div>
+      <div class="kpi"><b data-count="2026">2026</b><span>量产交付目标年份</span></div>
+    </div>
+    <div class="meta">
+      <span><b>研究对象</b> 小鹏汇天 陆地航母（分体式）</span>
+      <span><b>资料基础</b> 课程讲义第四、五章 + 公开资料</span>
+      <span><b>方法论</b> Search &amp; Research Everything</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 0 概览 ================= -->
+<section id="overview">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">00 · Executive Summary</span>
+      <h2>一句话结论与三条主线</h2>
+      <p>分体式设计用「陆行体」承载补能与地面机动，用「飞行体」承载低空飞行，把飞行汽车的门槛从「换一种交通工具」降为「给汽车配一个飞行模块」——这是它区别于纯飞式 eVTOL 的核心产品逻辑。</p>
+    </div>
+
+    <div class="grid g3 reveal">
+      <div class="card">
+        <div class="ic" style="background:linear-gradient(135deg,#2563eb,#0ea5e9)">技</div>
+        <h3>技术可行：工程样机已验证</h3>
+        <p>六桨六轴双涵道 + 碳纤维机身 + 折叠机构，验证了「停车位级」起降与收纳；但载荷航程、适航取证与智能驾驶仍是规模化前的三座大山。</p>
+      </div>
+      <div class="card">
+        <div class="ic" style="background:linear-gradient(135deg,#0ea5e9,#06b6d4)">景</div>
+        <h3>场景可行：先文旅后交通</h3>
+        <p>专业化（应急、物流、农林）与大众化（低空文旅→枢纽接驳→区域交通→城市成网）双线推进，短期落地以限定场景与示范运营为主。</p>
+      </div>
+      <div class="card">
+        <div class="ic" style="background:linear-gradient(135deg,#06b6d4,#10b981)">市</div>
+        <h3>市场可行：万亿赛道、窗口期</h3>
+        <p>低空经济 2025 年规模预计跨越 8500 亿元、2026 年迈向万亿；但适航、空域、基建与安全信任构成商业化节奏的硬约束。</p>
+    </div>
+
+    <div class="callout reveal" style="margin-top:22px">
+      <span class="bar"></span>
+      <p><b>核心判断：</b>「陆地航母」不是要一次性解决低空出行的全部问题，而是用<b>分体式 + 增程补能 + 汽车级成本</b>三件套，把「能飞、能管、能运营」的基础门槛先跑通。它的胜负手不在单点技术，而在<b>适航取证节奏 × 空域与基建配套 × 安全信任建立</b>三者能否同步。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 1 公司 & 产品 ================= -->
+<section id="product" class="alt">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">01 · Company &amp; Product</span>
+      <h2>公司与产品：一个「会飞的模块」</h2>
+      <p>小鹏汇天前身为 2013 年创立的汇天科技，2020 年并入小鹏汽车生态，累计完成四轮融资、总额接近 9 亿美元。其产品「陆地航母」于 2023 年 10 月发布，是全球首款量产分体式飞行汽车。</p>
+    </div>
+
+    <div class="two-col">
+      <div class="reveal">
+        <h3 style="margin-top:0">分体式形态：陆行体 + 飞行体</h3>
+        <div class="grid g2" style="margin-top:14px">
+          <div class="card soft">
+            <span class="tag">陆行体 · 母舰</span>
+            <ul class="list-check" style="margin-top:10px">
+              <li>3 轴 6 轮，约 <b>5.5 × 2 × 2 m</b></li>
+              <li>可容纳 4–5 人，普通停车位可停放</li>
+              <li>增程动力，续航约 <b>1000 km</b></li>
+              <li>满油满电可为飞行体充电 <b>6 次</b>，即“移动超充站”</li>
+            </ul>
+          </div>
+          <div class="card soft">
+            <span class="tag v">飞行体 · 载人</span>
+            <ul class="list-check" style="margin-top:10px">
+              <li>六桨六轴双涵道，270° 全景双人座舱</li>
+              <li>机身与桨叶均为碳纤维，净重约 <b>360 kg</b></li>
+              <li>可折叠收纳进陆行体后舱</li>
+              <li>仅需 <b>6–8 个停车位</b>空间 + 硬化地面即可起降</li>
+            </ul>
+          </div>
+        </div>
+        <div class="callout" style="margin-top:16px">
+          <span class="bar"></span>
+          <p><b>使用闭环：</b>开车到目的地 → 停放 → 展开飞行体 → 垂直起降飞行 → 返航折叠 → 开走。把「飞行器存放与补能」这道行业难题，转化为汽车场景。</p>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <div class="card" style="padding:22px">
+          <h3 style="margin-top:0">三种产品形态的取舍</h3>
+          <div class="table-wrap" style="box-shadow:none;border:none;margin-top:8px">
+            <table style="min-width:0">
+              <thead><tr><th>形态</th><th>代表</th><th>优势</th><th>短板</th></tr></thead>
+              <tbody>
+                <tr><td><b>分体式</b></td><td>陆地航母</td><td>陆空分离、易存放、可补能</td><td>需二次对接、结构重量</td></tr>
+                <tr><td>一体式</td><td>—</td><td>陆空无缝</td><td>重量/适航难度最高</td></tr>
+                <tr><td>纯飞式</td><td>EH216-S</td><td>飞行性能纯粹</td><td>无地面机动、依赖机场</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card" style="margin-top:16px">
+          <h3 style="margin-top:0">「三步走」战略</h3>
+          <div class="timeline" style="margin-top:12px">
+            <div class="tl-item"><span>STEP 1 · 当前</span><h4>限定场景分体式</h4><p>文旅观光、示范运营，先跑通「能飞、能管、能运营」。</p></div>
+            <div class="tl-item"><span>STEP 2</span><h4>长航程航空器</h4><p>高航速、长航程，实现点到点跨城交通。</p></div>
+            <div class="tl-item"><span>STEP 3</span><h4>一体式飞行汽车</h4><p>陆空深度融合的终局形态。</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 2 技术 ================= -->
+<section id="tech">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">02 · Technology</span>
+      <h2>技术调研：三大特征、七大系统、五个瓶颈</h2>
+      <p>课程定义飞行汽车的三大基本特征是<b>电动、智能、垂直起降</b>；整车架构横跨飞行驱动、地面行驶、复材机身、能源、航电、控制、智能驾驶及通信七大分系统。</p>
+    </div>
+
+    <div class="grid g4 reveal">
+      <div class="card soft"><div class="ic" style="background:#1d4ed8">电</div><h3>电动化</h3><p>电驱 + 高功率密度电池，是「汽车级成本」的前提，也是当前能量密度的约束点。</p></div>
+      <div class="card soft"><div class="ic" style="background:#0ea5e9">智</div><h3>智能化</h3><p>感知—决策—控制闭环，目标指向无人驾驶，需应对低空复杂气象与高密度飞行。</p></div>
+      <div class="card soft"><div class="ic" style="background:#06b6d4">垂</div><h3>垂直起降</h3><p>无需跑道，把起降点下沉到停车位级，是场景可行性的关键。</p></div>
+      <div class="card soft"><div class="ic" style="background:#10b981">架</div><h3>七大分系统</h3><p>飞行驱动 / 地面行驶 / 复材机身 / 能源 / 航电 / 控制 / 智驾通信。</p></div>
+    </div>
+
+    <div class="grid g2 reveal" style="margin-top:22px">
+      <div class="card">
+        <h3 style="margin-top:0">关键参数（公开资料整理）</h3>
+        <div class="table-wrap" style="box-shadow:none;border:none;margin-top:8px">
+          <table style="min-width:0">
+            <thead><tr><th>项目</th><th>陆行体</th><th>飞行体</th></tr></thead>
+            <tbody>
+              <tr><td>尺寸 / 重量</td><td>约 5.5×2×2 m</td><td>净重约 360 kg</td></tr>
+              <tr><td>构型</td><td>3 轴 6 轮</td><td>六桨六轴双涵道</td></tr>
+              <tr><td>载员</td><td>4–5 人</td><td>2 人（270° 座舱）</td></tr>
+              <tr><td>动力 / 补能</td><td>增程，约 1000 km</td><td>可为飞行体充电 6 次</td></tr>
+              <tr><td>航程 / 速度</td><td>—</td><td>口径不一，以取证数据为准</td></tr>
+              <tr><td>起降条件</td><td>普通停车位</td><td>6–8 车位 + 硬化地面</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:12.5px;margin-top:10px">注：飞行体航程与巡航速度在公开报道中差异较大，本表不单列具体值，避免误导；应以官方最终适航取证数据为准。</p>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top:0">技术同源度：可迁移，但不等价</h3>
+        <p style="margin-bottom:16px">课程指出，新能源汽车三电与无人机航电虽高度同源，但必须按<b>航空适航体系</b>系统性重构。</p>
+        <div class="barchart">
+          <div class="bar-row">
+            <span>新能源三电</span>
+            <div class="bar-track"><div class="bar-fill" data-w="70"></div></div>
+            <span class="bar-val">~70%</span>
+          </div>
+          <div class="bar-row">
+            <span>无人机航电/飞控</span>
+            <div class="bar-track"><div class="bar-fill" data-w="25" style="background:linear-gradient(90deg,#f59e0b,#fbbf24)"></div></div>
+            <span class="bar-val">~20–30%</span>
+          </div>
+          <div class="bar-row">
+            <span>适航级载人体系</span>
+            <div class="bar-track"><div class="bar-fill" data-w="100" style="background:linear-gradient(90deg,#ef4444,#f87171)"></div></div>
+            <span class="bar-val">需重构</span>
+          </div>
+        </div>
+        <div class="callout" style="margin-top:18px">
+          <span class="bar"></span>
+          <p>同源技术必须全面对标适航体系：可靠性目标达 <b>10⁻⁹</b> 级，飞控/能源/通信需<b>三重冗余</b>，并完成 SSA、FHA、FTA 等全机系统安全性分析。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid g3 reveal" style="margin-top:22px">
+      <div class="card">
+        <span class="tag r">瓶颈一</span>
+        <h3>载荷航程</h3>
+        <p>课程给出实用化门槛：载荷应 <b>≥100 kg</b>、航程应 <b>≥100 km</b>。分体式的结构重量与双人座舱，使航程成为最硬约束。</p>
+      </div>
+      <div class="card">
+        <span class="tag r">瓶颈二</span>
+        <h3>适航安全</h3>
+        <p>车规级 → 航规级是数量级跃升：风险容忍从「个体可容错」变为「单机事故即重大公共风险」，需按载人航空等级重构。</p>
+      </div>
+      <div class="card">
+        <span class="tag r">瓶颈三</span>
+        <h3>智能驾驶</h3>
+        <p>低空复杂气象 + 高密度飞行是最大挑战；从辅助到无人，需要感知冗余、空域协同与运行监管同步成熟。</p>
+      </div>
+    </div>
+
+    <div class="card reveal" style="margin-top:22px">
+      <h3 style="margin-top:0">技术架构：三大技术域 × 五大关键技术</h3>
+      <div class="grid g3" style="margin-top:14px">
+        <div>
+          <b style="color:var(--brand)">构型总体</b>
+          <p style="margin:4px 0 0;color:var(--muted);font-size:14px">构型融合设计、气动力学、轻量结构，决定载荷航程。</p>
+        </div>
+        <div>
+          <b style="color:var(--brand)">动力推进</b>
+          <p style="margin:4px 0 0;color:var(--muted);font-size:14px">纯电 / 混动 / 氢能，高效低噪旋翼与涵道「飞推一体」。</p>
+        </div>
+        <div>
+          <b style="color:var(--brand)">安全飞行</b>
+          <p style="margin:4px 0 0;color:var(--muted);font-size:14px">增稳容错控制、飞行总体架构，保障适航安全。</p>
+        </div>
+        <div>
+          <b style="color:var(--brand)">智能驾驶</b>
+          <p style="margin:4px 0 0;color:var(--muted);font-size:14px">智能感知、决策、协同路径规划、轨迹精确控制。</p>
+        </div>
+        <div>
+          <b style="color:var(--brand)">智慧管控</b>
+          <p style="margin:4px 0 0;color:var(--muted);font-size:14px">低空智能网联、动态空域管理、协同调度服务。</p>
+        </div>
+        <div>
+          <b style="color:var(--brand)">动力路线</b>
+          <p style="margin:4px 0 0;color:var(--muted);font-size:14px">纯电先行 → 混动主导 → 氢能远期，多元并行。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3 场景 ================= -->
+<section id="scenario" class="alt">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">03 · Application Scenarios</span>
+      <h2>应用场景：专业化与大众化双线并行</h2>
+      <p>课程将场景落地归纳为「专业化」与「大众化」两条路径——前者以公共安全与行业效率为核心，后者以出行体验与交通补充为目标，二者在技术、标准、空域上高度耦合、相互反哺。</p>
+    </div>
+
+    <div class="two-col">
+      <div class="reveal">
+        <h3 style="margin-top:0">专业化：从刚需到增值</h3>
+        <div class="phase" style="grid-template-columns:1fr 1fr;margin-top:14px">
+          <div class="step"><b>刚需 · 社会价值先行</b><h4>紧急医疗</h4><p>器官/急救物资转运，时间价值最高。</p></div>
+          <div class="step"><b>刚需</b><h4>消防救援</h4><p>城市高层与复杂地形快速抵达。</p></div>
+          <div class="step"><b>行业</b><h4>特殊物流</h4><p>海岛、山区、边远地区配送。</p></div>
+          <div class="step"><b>行业</b><h4>农林植保</h4><p>大面积作业，成本敏感。</p></div>
+        </div>
+        <div class="callout" style="margin-top:16px">
+          <span class="bar"></span>
+          <p>专业化场景<b>政策与支付方清晰</b>，是低空经济最先形成正循环的入口，也为大众化积累运行数据与安全记录。</p>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <h3 style="margin-top:0">大众化：四阶段演进</h3>
+        <div class="timeline" style="margin-top:14px">
+          <div class="tl-item"><span>PHASE 1</span><h4>低空文旅先行</h4><p>观光体验切入，技术门槛低、政策包容，快速积累用户信任与运营数据。</p></div>
+          <div class="tl-item"><span>PHASE 2</span><h4>枢纽接驳升级</h4><p>连接机场、高铁站，实现「分钟级立体接驳」。</p></div>
+          <div class="tl-item"><span>PHASE 3</span><h4>区域交通突破</h4><p>城市群间城际飞行，推动适航标准与空域管理完善。</p></div>
+          <div class="tl-item"><span>PHASE 4</span><h4>城市交通成网</h4><p>与公交、轨交协同，实现「空地一体化」出行。</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal" style="margin-top:26px">
+      <h3>场景适配矩阵</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>场景</th><th>适配度</th><th>核心价值</th><th>关键约束</th><th>时间窗</th></tr></thead>
+          <tbody>
+            <tr><td>低空文旅观光</td><td><span class="tag g">高</span></td><td>体验溢价、快速回本</td><td>景区空域、噪声</td><td>近期</td></tr>
+            <tr><td>应急医疗 / 消防</td><td><span class="tag g">高</span></td><td>时间价值、社会效益</td><td>资质、夜间运行</td><td>近期</td></tr>
+            <tr><td>枢纽接驳</td><td><span class="tag a">中</span></td><td>分钟级换乘</td><td>起降场、票价</td><td>中期</td></tr>
+            <tr><td>城际通勤</td><td><span class="tag a">中</span></td><td>绕开地面拥堵</td><td>航程、空域、成本</td><td>中期</td></tr>
+            <tr><td>城市日常出行</td><td><span class="tag r">低</span></td><td>终极形态</td><td>密度、监管、安全</td><td>远期</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 4 市场 ================= -->
+<section id="market">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">04 · Market Feasibility</span>
+      <h2>市场可行性：万亿赛道与真实订单</h2>
+      <p>飞行汽车是低空经济最具代表性、成长性与战略引领性的「主赛道」。课程资料显示，我国低空经济规模有望在 2025 年跨越 8500 亿元、2026 年达到万亿元级别。</p>
+    </div>
+
+    <div class="grid g2 reveal">
+      <div class="card">
+        <h3 style="margin-top:0">全球头部融资规模（截至 2025.6）</h3>
+        <div class="barchart" style="margin-top:16px">
+          <div class="bar-row"><span>Joby</span><div class="bar-track"><div class="bar-fill" data-w="100"></div></div><span class="bar-val">26 亿$</span></div>
+          <div class="bar-row"><span>Archer</span><div class="bar-track"><div class="bar-fill" data-w="58"></div></div><span class="bar-val">15 亿$</span></div>
+          <div class="bar-row"><span>Lilium</span><div class="bar-track"><div class="bar-fill" data-w="31"></div></div><span class="bar-val">8 亿$</span></div>
+          <div class="bar-row"><span>小鹏汇天</span><div class="bar-track"><div class="bar-fill" data-w="19"></div></div><span class="bar-val">5 亿$</span></div>
+        </div>
+        <p style="font-size:12.5px;margin-top:12px">数据来源：课程第五章《低空经济主要赛道融资情况对比》。</p>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top:0">商业化进展</h3>
+        <div class="grid g2" style="margin-top:12px">
+          <div class="card soft" style="padding:16px"><b style="font-size:22px;color:var(--brand)">7000+</b><p style="margin:4px 0 0;font-size:13px">累计定金订单（台）</p></div>
+          <div class="card soft" style="padding:16px"><b style="font-size:22px;color:var(--brand)">600</b><p style="margin:4px 0 0;font-size:13px">迪拜海外批量订单（台）</p></div>
+          <div class="card soft" style="padding:16px"><b style="font-size:22px;color:var(--brand)">1 万</b><p style="margin:4px 0 0;font-size:13px">广州工厂规划年产能</p></div>
+          <div class="card soft" style="padding:16px"><b style="font-size:22px;color:var(--brand)">&lt;200 万</b><p style="margin:4px 0 0;font-size:13px">定价区间上限（元）</p></div>
+        </div>
+        <p style="font-size:12.5px;margin-top:12px">2025.11 广州黄埔工厂试产，首台飞行器下线；2026 年开启交付。</p>
+      </div>
+    </div>
+
+    <div class="reveal" style="margin-top:24px">
+      <h3>商业模式演进：从「卖产品」到「建生态」</h3>
+      <div class="phase" style="margin-top:14px">
+        <div class="step"><b>阶段一 · 产品服务耦合</b><h4>主机厂主导</h4><p>生产销售为主，依托政府示范项目验证产品；B/G 端先起量。</p></div>
+        <div class="step"><b>阶段二 · 专业运营</b><h4>服务运营商主导</h4><p>空中交通、应急救援等多元服务；C 端订阅与体验。</p></div>
+        <div class="step"><b>阶段三 · 生态导向</b><h4>三位一体</h4><p>基础设施 + 运输装备 + 全链条服务，规模化运营。</p></div>
+        <div class="step"><b>盈利模式</b><h4>硬件 × 运营</h4><p>销量×单价 → 飞行时长/里程×单位费率；MaaS、电池银行、补能站。</p></div>
+      </div>
+    </div>
+
+    <div class="reveal" style="margin-top:24px">
+      <h3>SWOT 分析</h3>
+      <div class="swot" style="margin-top:14px">
+        <div class="q S"><h4>优势 Strengths</h4><ul>
+          <li>分体式降低存放与起降门槛</li>
+          <li>增程补能缓解续航焦虑</li>
+          <li>背靠小鹏汽车的供应链与成本控制</li>
+          <li>先发订单与海外突破</li>
+        </ul></div>
+        <div class="q W"><h4>劣势 Weaknesses</h4><ul>
+          <li>载荷航程仍是硬约束</li>
+          <li>需「双证」驾驶，用户学习成本</li>
+          <li>二次对接/折叠机构增加复杂度</li>
+          <li>适航体系尚未完全成型</li>
+        </ul></div>
+        <div class="q O"><h4>机会 Opportunities</h4><ul>
+          <li>低空经济上升为国家战略</li>
+          <li>2025–2030 商用爆发窗口</li>
+          <li>中东/东南亚海外市场先发</li>
+          <li>文旅与应急的支付方清晰</li>
+        </ul></div>
+        <div class="q T"><h4>威胁 Threats</h4><ul>
+          <li>空域审批与监管不确定</li>
+          <li>起降场与补能基建滞后</li>
+          <li>公众安全信任尚待建立</li>
+          <li>亿航、Joby 等强力竞争</li>
+        </ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 5 产业链 ================= -->
+<section id="chain" class="alt">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">05 · Industry Chain</span>
+      <h2>产业链与竞争：中游强、上下游弱</h2>
+      <p>产业链已初步覆盖材料、关键部件、整机制造与示范运营，完整的「研发—适航—制造—运营」闭环正在加速构建；但上游关键系统与下游制度配套仍是主要瓶颈。</p>
+    </div>
+
+    <div class="grid g3 reveal">
+      <div class="card">
+        <span class="tag">上游 · 材料与部件</span>
+        <h3 style="margin-top:10px">短板集中区</h3>
+        <ul class="list-check warn">
+          <li>飞控软件、航电、操作系统为核心短板</li>
+          <li>轻量化复材与高性能结构件产业化不足</li>
+          <li>电池能量密度、轻量化待提升</li>
+          <li>部分关键材料与系统仍依赖进口</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="tag g">中游 · 整机制造</span>
+        <h3 style="margin-top:10px">相对优势区</h3>
+        <ul class="list-check">
+          <li>整机制造与集成能力率先工程化</li>
+          <li>小批量制造、部分规模交付</li>
+          <li>核心系统自研比例较高</li>
+          <li>地面与飞行验证能力初步形成</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="tag r">下游 · 营运应用</span>
+        <h3 style="margin-top:10px">待完善区</h3>
+        <ul class="list-check warn">
+          <li>商业模式与盈利路径不清晰</li>
+          <li>低空飞行规则与监管配套待完善</li>
+          <li>垂直起降场与补能设施建设偏慢</li>
+          <li>运营成本高、场景尚未规模化</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="reveal" style="margin-top:24px">
+      <h3>产业链能力评估（定性）</h3>
+      <div class="barchart" style="margin-top:14px;max-width:760px">
+        <div class="bar-row"><span>中游 · 整机</span><div class="bar-track"><div class="bar-fill" data-w="85" style="background:linear-gradient(90deg,#10b981,#34d399)"></div></div><span class="bar-val">强</span></div>
+        <div class="bar-row"><span>上游 · 部件</span><div class="bar-track"><div class="bar-fill" data-w="45" style="background:linear-gradient(90deg,#f59e0b,#fbbf24)"></div></div><span class="bar-val">中</span></div>
+        <div class="bar-row"><span>下游 · 基建/监管</span><div class="bar-track"><div class="bar-fill" data-w="35" style="background:linear-gradient(90deg,#ef4444,#f87171)"></div></div><span class="bar-val">弱</span></div>
+      </div>
+      <p style="font-size:12.5px;margin-top:10px">评估依据：课程第五章「飞行汽车产业链能力分布：中游强、上下游弱」。</p>
+    </div>
+
+    <div class="callout reveal" style="margin-top:24px">
+      <span class="bar"></span>
+      <p><b>产业逻辑：</b>当前阶段的核心任务不是「全面放量」，而是通过示范运营推动产业链协同成熟。「筑基强链」= 锻长板（动力、复材）+ 填空白（飞控、航电、轻量化）+ 开新局（制造—运营—服务一体化）。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 6 结论 ================= -->
+<section id="conclusion">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">06 · Conclusion</span>
+      <h2>结论：一个「对的产品形态」，遇上一个「对的时间窗」</h2>
+    </div>
+
+    <div class="grid g3 reveal">
+      <div class="card">
+        <div class="ic" style="background:linear-gradient(135deg,#2563eb,#0ea5e9)">1</div>
+        <h3>技术可行，但非「全面可行」</h3>
+        <p>分体式与折叠机构已用工程样机验证；真正的门槛是载荷航程、适航取证与智能驾驶。分体式是「用结构换场景」的务实妥协。</p>
+      </div>
+      <div class="card">
+        <div class="ic" style="background:linear-gradient(135deg,#0ea5e9,#06b6d4)">2</div>
+        <h3>场景先专业化、后大众化</h3>
+        <p>文旅与应急是当前最现实的入口；枢纽接驳与城际通勤取决于基建与空域；城市日常出行是远期目标，不宜提前透支预期。</p>
+      </div>
+      <div class="card">
+        <div class="ic" style="background:linear-gradient(135deg,#06b6d4,#10b981)">3</div>
+        <h3>市场巨大，节奏受硬约束</h3>
+        <p>万亿赛道与 7000+ 订单证明需求真实存在；但适航、空域、基建与安全信任决定兑现速度。2026–2030 是关键窗口。</p>
+      </div>
+    </div>
+
+    <div class="callout reveal" style="margin-top:24px">
+      <span class="bar"></span>
+      <p><b>对「陆地航母」的判断：</b>它更像一个<b>「场景定义型产品」</b>而非「性能定义型产品」——不是比谁飞得更快更远，而是比谁能先把飞行嵌入普通人的停车位与补能网络。若 2026 年如期交付并跑通示范运营，它将为行业提供一条可复制的「汽车级成本 + 航空级安全」路径；反之，若适航与空域节奏滞后，先发订单可能转化为交付压力。</p>
+    </div>
+
+    <div class="reveal" style="margin-top:24px">
+      <h3>建议</h3>
+      <ul class="list-check">
+        <li><b>短期：</b>以文旅与应急为锚点，做深 1–2 个可盈利场景，积累安全运行小时数。</li>
+        <li><b>中期：</b>推动起降场「复用—嵌入—专用」三步走，与城市枢纽共建。</li>
+        <li><b>长期：</b>参与适航与空管标准制定，把「个案突破」沉淀为「通用规范」。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h5>小鹏汇天「陆地航母」全方位调研与分析</h5>
+        <p>课程作业 1 · 《飞行汽车技术基础》<br>研究对象：小鹏汇天分体式飞行汽车</p>
+      </div>
+      <div>
+        <h5>资料基础</h5>
+        <ul>
+          <li>《飞行汽车技术基础》第四章 飞行汽车的现状及展望</li>
+          <li>《飞行汽车技术基础》第五章 飞行汽车产业分析及支撑技术</li>
+          <li>公开报道：中国证券报、易车等</li>
+        </ul>
+      </div>
+      <div>
+        <h5>方法论</h5>
+        <ul>
+          <li>Search &amp; Research Everything</li>
+          <li>技术可行性 / 应用场景 / 市场可行性</li>
+          <li>产业链评估 · SWOT</li>
+        </ul>
+      </div>
+    </div>
+    <div class="fine">说明：本页为课程作业展示，数据来自课程讲义与公开报道整理，部分参数口径不一，以官方及适航取证数据为准。页面为静态站点，可直接部署至 GitHub Pages（根目录 index.html）。</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var prog = document.getElementById('progress');
+  function onScroll(){
+    var h = document.documentElement;
+    var sc = h.scrollTop || document.body.scrollTop;
+    var max = h.scrollHeight - h.clientHeight;
+    prog.style.width = (max > 0 ? (sc / max * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  var links = [].slice.call(document.querySelectorAll('#navlinks a'));
+  var secs = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function setActive(){
+    var y = window.scrollY + 120;
+    var idx = 0;
+    secs.forEach(function(s,i){ if(s && s.offsetTop <= y) idx = i; });
+    links.forEach(function(a,i){ a.classList.toggle('active', i===idx); });
+  }
+  document.addEventListener('scroll', setActive, {passive:true});
+  setActive();
+
+  // 同步设置最终状态：不依赖定时器 / IntersectionObserver，首帧即完成态
+  document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  document.querySelectorAll('.bar-fill').forEach(function(el){
+    el.style.width = (el.getAttribute('data-w')||100) + '%';
+  });
+  document.querySelectorAll('[data-count]').forEach(function(el){
+    var t = parseInt(el.getAttribute('data-count'),10);
+    var pre = el.getAttribute('data-prefix')||'', suf = el.getAttribute('data-suffix')||'';
+    el.textContent = pre + t + suf;
+  });
+})();
+</script>
+</body>
+</html>
